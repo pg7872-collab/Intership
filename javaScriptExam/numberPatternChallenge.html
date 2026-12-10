@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Pattern</title>
+</head>
+<body>
+
+    <script>
+        // Printing in sequence
+        let num = Number(prompt("Enter a number:"));
+
+        if (Number.isInteger(num) && num > 0) {
+
+            console.log("Printing in sequence:");
+
+            for (let i = 1; i <= num; i++) {
+                let pattern = "";
+
+                for (let j = 1; j <= i; j++) {
+                    pattern += j;
+                }
+
+                console.log(pattern);
+            }
+
+            // Printing in reverse
+            console.log("Printing in reverse:");
+
+            for (let i = num; i >= 1; i--) {
+                let pattern = "";
+
+                for (let j = 1; j <= i; j++) {
+                    pattern += j;
+                }
+
+                console.log(pattern);
+            }
+
+        } else {
+            console.log("Please enter a valid positive number.");
+        }
+    </script>
+
+</body>
+</html>

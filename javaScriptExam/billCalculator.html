@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Calculator</title>
+</head>
+<body>
+
+    <h2>Smart Electricity Bill Calculator</h2>
+
+    <label>Enter Units Consumed:</label>
+    <input type="number" id="units">
+
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateBill() {
+
+            let units = Number(document.getElementById("units").value);
+            let charges = 0;
+            let surcharge = 0;
+            let total = 0;
+
+            if (units < 0 || document.getElementById("units").value === "") {
+                alert("Please enter valid units");
+                return;
+            }
+
+            if (units <= 100) {
+                charges = units * 2;
+            }
+            else if (units <= 200) {
+                charges = (100 * 2) + (units - 100) * 3;
+            }
+            else {
+                charges = (100 * 2) + (100 * 3) + (units - 200) * 5;
+            }
+
+            if (charges > 1000) {
+                surcharge = charges * 0.05;
+            }
+
+            total = charges + surcharge;
+
+            document.getElementById("result").innerHTML =
+                "Units Consumed: " + units + "<br>" +
+                "Electricity Charges: Rs. " + charges.toFixed(2) + "<br>" +
+                "Surcharge: Rs. " + surcharge.toFixed(2) + "<br>" +
+                "Final Bill Amount: Rs. " + total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>

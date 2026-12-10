@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Classification</title>
+</head>
+<body>
+
+    <h2>Number Classification System</h2>
+
+    Enter a Number:
+    <input type="number" id="num">
+
+    <button onclick="checkNumber()">Check Number</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function checkNumber() {
+
+            let num = Number(document.getElementById("num").value);
+            let result = "";
+
+            if (document.getElementById("num").value === "") {
+                alert("Please enter a number");
+                return;
+            }
+
+            // Positive, Negative or Zero
+            if (num > 0) {
+                result += "Number is Positive<br>";
+            }
+            else if (num < 0) {
+                result += "Number is Negative<br>";
+            }
+            else {
+                result += "Number is Zero<br>";
+            }
+
+            // Even or Odd
+            if (num !== 0) {
+                if (num % 2 == 0) {
+                    result += "Number is Even<br>";
+                }
+                else {
+                    result += "Number is Odd<br>";
+                }
+            }
+
+            // Divisibility by 3 and 5
+            if (num % 3 == 0 && num % 5 == 0) {
+                result += "Divisible by both 3 and 5<br>";
+            }
+            else if (num % 3 == 0) {
+                result += "Divisible by 3<br>";
+            }
+            else if (num % 5 == 0) {
+                result += "Divisible by 5<br>";
+            }
+            else {
+                result += "Not divisible by 3 and 5<br>";
+            }
+
+            // Number of digits
+            let digits = Math.abs(num).toString().length;
+
+            if (Number.isInteger(num)) {
+                if (digits == 2) {
+                    result += "Two-digit number<br>";
+                }
+                else if (digits == 3) {
+                    result += "Three-digit number<br>";
+                }
+                else {
+                    result += "Other number<br>";
+                }
+            }
+            else {
+                result += "Other number<br>";
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>

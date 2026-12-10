@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Mall Billing System</title>
+</head>
+<body>
+
+<h2>Shopping Mall Billing System</h2>
+
+<script>
+    let name = prompt("Enter Customer Name:");
+    let n = parseInt(prompt("Enter Number of Products:"));
+
+    let total = 0;
+
+    for (let i = 1; i <= n; i++) {
+
+        let product = prompt("Enter Product Name:");
+        let price = parseFloat(prompt("Enter Product Price:"));
+        let quantity = parseInt(prompt("Enter Quantity:"));
+
+        total = total + (price * quantity);
+    }
+
+    let discount = 0;
+
+    if (total < 1000) {
+        discount = 0;
+    }
+    else if (total < 5000) {
+        discount = total * 0.05;
+    }
+    else if (total < 10000) {
+        discount = total * 0.10;
+    }
+    else {
+        discount = total * 0.15;
+    }
+
+    let finalBill = total - discount;
+
+    document.write("<h3>Shopping Bill</h3>");
+    document.write("Customer Name: " + name + "<br>");
+    document.write("Total Amount: Rs. " + total + "<br>");
+    document.write("Discount: Rs. " + discount + "<br>");
+    document.write("<b>Final Bill: Rs. " + finalBill + "</b>");
+
+</script>
+
+</body>
+</html>
